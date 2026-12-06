@@ -1,9 +1,9 @@
-﻿SUBJECT,DETAILS
-Infrastructure,Éclairage défectueux
-Infrastructure,Banc endommagé
-Infrastructure,Obstacles sur sentiers
-Infrastructure,Terrain de jeu endommagées
-Sécurité publique,Faune sauvage
-Sécurité publique,Incendies
-Sécurité publique,Glissements de terrain
-Sécurité publique,Déchets abandonnés
+﻿SUBJECT,DETAILS,SUBJECT_EN,DETAILS_EN
+Infrastructure,Éclairage défectueux,Infrastructure,Faulty lighting
+Infrastructure,Banc endommagé,Infrastructure,Damaged bench
+Infrastructure,Obstacles sur sentiers,Infrastructure,Trail obstructions
+Infrastructure,Terrain de jeu endommagées,Infrastructure,Damaged playground
+Sécurité publique,Faune sauvage,Public safety,Wildlife
+Sécurité publique,Incendies,Public safety,Fires
+Sécurité publique,Glissements de terrain,Public safety,Landslides
+Sécurité publique,Déchets abandonnés,Public safety,Abandoned waste

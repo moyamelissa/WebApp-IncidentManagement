@@ -21,6 +21,7 @@ Canmore Incident Management is a web-based incident reporting and tracking appli
 - 📚 **Information Search** — Quickly look up adresses, parcs, incidents and more!
 - 👤 **User Preferences** - Persistent dark mode and personalized settings
 - ⚡ **Real-time Notifications** - WebSocket-powered live updates
+- 🌐 **Bilingual** - English and French, picked from the browser language, with an EN | FR switch on every page
 
 ## 🛠️ Technologies Used
 
@@ -187,7 +188,8 @@ Canmore Incident Management est une application web de signalement et de suivi d
 - 🛡️ **Tableau de bord** — Vue d’ensemble des statuts des incidents  
 - 📚 **Recherche d'informations** — Recherchez rapidement des adresses, des parcs, des incidents et plus encore !  
 - 👤 **Préférences utilisateur** — Mode sombre persistant et paramètres personnalisés  
-- ⚡ **Notifications en temps réel** — Mises à jour instantanées grâce à WebSocket 
+- ⚡ **Notifications en temps réel** — Mises à jour instantanées grâce à WebSocket
+- 🌐 **Bilingue** — Anglais et français, selon la langue du navigateur, avec un sélecteur EN | FR sur chaque page
 
 ## 🛠️ Technologies Utilisées
 

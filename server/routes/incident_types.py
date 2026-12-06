@@ -8,6 +8,7 @@ from flask import Blueprint, jsonify
 import csv
 import os
 import codecs
+from server.i18n import get_language, translate
 
 
 # Création d'un blueprint pour l'API des types d'incidents
@@ -39,10 +40,14 @@ def get_incident_types():
             detail_key = fieldnames.get('DETAILS')
             if not subject_key or not detail_key:
                 # Erreur si les en-têtes ne sont pas corrects
-                return jsonify({'error': 'Le CSV doit contenir les colonnes SUBJECT et DETAILS'}), 400
+                return jsonify({'error': translate('api.csv_columns')}), 400
+            # En anglais, utilise les colonnes SUBJECT_EN et DETAILS_EN si elles existent
+            if get_language() == 'en' and fieldnames.get('SUBJECT_EN') and fieldnames.get('DETAILS_EN'):
+                subject_key = fieldnames['SUBJECT_EN']
+                detail_key = fieldnames['DETAILS_EN']
             for row in reader:
-                subject = row[subject_key]
-                detail = row[detail_key]
+                subject = row[subject_key] or row[fieldnames['SUBJECT']]
+                detail = row[detail_key] or row[fieldnames['DETAILS']]
                 # Ignore une éventuelle ligne d'en-tête dans les données
                 if subject.strip().upper() == 'SUBJECT':
                     continue
@@ -53,9 +58,9 @@ def get_incident_types():
                 if detail not in subjects[subject]:
                     subjects[subject].append(detail)
     except FileNotFoundError:
-        return jsonify({'error': 'Fichier CSV non trouvé'}), 404
+        return jsonify({'error': translate('api.csv_not_found')}), 404
     except Exception as e:
-        return jsonify({'error': f'Erreur lecture CSV: {str(e)}'}), 500
+        return jsonify({'error': translate('api.csv_error', error=str(e))}), 500
 
     # Transforme le dictionnaire en liste de dictionnaires pour le frontend
     result = [

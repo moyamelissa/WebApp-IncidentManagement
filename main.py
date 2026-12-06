@@ -38,6 +38,10 @@ app.register_blueprint(incidents_api)        # API incidents
 app.register_blueprint(user_settings_api)    # API paramètres utilisateur
 app.register_blueprint(info_bp)              # Informations
 
+# Bilingual support (English / French): language detection, EN | FR switch, t() in templates
+from server import i18n
+i18n.init_app(app)
+
 # Démarrage du serveur Flask (en mode debug pour le développement)
 if __name__ == "__main__":
     print("Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)")

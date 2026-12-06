@@ -8,7 +8,7 @@ const socket = io(); // Se connecte automatiquement à l'origine du site (Flask)
 
 socket.on('connect', function() {
     const wsMsg = document.createElement('div');
-    wsMsg.textContent = 'Mise à jour en temps réel ACTIVÉE (Socket.IO)';
+    wsMsg.textContent = t('realtime.on');
     wsMsg.style.position = 'fixed';
     wsMsg.style.right = '24px';
     wsMsg.style.bottom = '24px';
@@ -30,7 +30,7 @@ socket.on('connect', function() {
 
 socket.on('disconnect', function() {
     const wsErr = document.createElement('div');
-    wsErr.textContent = 'Connexion Socket.IO perdue : la mise à jour en temps réel est désactivée.';
+    wsErr.textContent = t('realtime.off');
     wsErr.style.position = 'fixed';
     wsErr.style.right = '24px';
     wsErr.style.bottom = '24px';

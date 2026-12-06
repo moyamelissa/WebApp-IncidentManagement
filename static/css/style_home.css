@@ -167,3 +167,33 @@ html, body {
 	margin-left: 16px;
 }
 
+
+/* Sélecteur de langue EN | FR (page d'accueil) */
+.lang-switch-home {
+	position: absolute;
+	top: 24px;
+	right: 32px;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-family: 'Montserrat', Arial, sans-serif;
+	font-size: 1rem;
+	color: #8a8f98;
+}
+
+.lang-switch-home a {
+	color: #5f6670;
+	text-decoration: none;
+	font-weight: 600;
+	padding: 4px 2px;
+}
+
+.lang-switch-home a:hover {
+	color: #222;
+}
+
+.lang-switch-home a.active {
+	color: #222;
+	border-bottom: 2px solid #f2994a;
+}

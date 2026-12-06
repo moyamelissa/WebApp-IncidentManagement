@@ -3,17 +3,19 @@
     Page carte interactive de l'application Canmore Incident Management.
     Affichage, couches, gestion des incidents, musique et préférences utilisateur.
 -->
+{% import "_i18n.html" as i18n with context %}
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ lang }}">
 <head>
     <meta charset="UTF-8">
-    <title>Carte interactive - Canmore</title>
+    <title>{{ t('map.page_title') }}</title>
     <!-- Feuilles de style et bibliothèques -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="/static/css/style_header.css">
     <link rel="stylesheet" href="/static/css/style_map.css">
     <link rel="stylesheet" href="/static/css/style_header_dark.css" id="header-dark-css" disabled>
     <link rel="stylesheet" href="/static/css/style_map_dark.css" id="dark-css" disabled>
+    {{ i18n.client_script() }}
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
     <script src="/static/js/map_incidents_admin.js"></script>
@@ -26,36 +28,37 @@
     <!-- Barre de navigation principale -->
     <nav class="top-menu-modern">
         <div class="menu-left-modern">
-            <a href="/" class="back-icon-modern" title="Retour à l'accueil">
-                <img src="/static/icons/back_simple.png" alt="Retour à l'accueil">
+            <a href="/" class="back-icon-modern" title="{{ t('common.back_home') }}">
+                <img src="/static/icons/back_simple.png" alt="{{ t('common.back_home') }}">
             </a>
-            <span class="menu-title-modern">Gestion des incidents de Canmore</span>
+            <span class="menu-title-modern">{{ t('common.app_title') }}</span>
         </div>
         <ul class="menu-center-modern">
             <li class="dropdown">
-                <span class="dropdown-toggle btn-unified">Options d'affichage</span>
+                <span class="dropdown-toggle btn-unified">{{ t('map.display_options') }}</span>
                 <div class="dropdown-content">
-                    <label><input type="checkbox" class="layer-toggle" data-layer="trails" checked> Sentiers</label><br>
-                    <label><input type="checkbox" class="layer-toggle" data-layer="parcs" checked> Parcs</label><br>
-                    <label><input type="checkbox" class="layer-toggle" data-layer="buildings" checked> Bâtiments</label><br>
-                    <label><input type="checkbox" class="layer-toggle" data-layer="sports_fields" checked> Terrains de sport</label><br>
+                    <label><input type="checkbox" class="layer-toggle" data-layer="trails" checked> {{ t('layer.trails') }}</label><br>
+                    <label><input type="checkbox" class="layer-toggle" data-layer="parcs" checked> {{ t('layer.parcs') }}</label><br>
+                    <label><input type="checkbox" class="layer-toggle" data-layer="buildings" checked> {{ t('layer.buildings') }}</label><br>
+                    <label><input type="checkbox" class="layer-toggle" data-layer="sports_fields" checked> {{ t('layer.sports_fields') }}</label><br>
                 </div>
             </li>
             <li class="dropdown">
-                <span class="dropdown-toggle btn-unified">Gestion des incidents</span>
+                <span class="dropdown-toggle btn-unified">{{ t('map.incident_management') }}</span>
                 <div class="dropdown-content">
-                    <label><input type="checkbox" class="incident-filter" data-status="unsolved" checked> Incidents non résolus</label><br>
-                    <label><input type="checkbox" class="incident-filter" data-status="solved" checked> Incidents résolus</label>
+                    <label><input type="checkbox" class="incident-filter" data-status="unsolved" checked> {{ t('map.filter_unsolved') }}</label><br>
+                    <label><input type="checkbox" class="incident-filter" data-status="solved" checked> {{ t('map.filter_solved') }}</label>
                 </div>
             </li>
             <li>
-                <a href="#" class="admin-link btn-unified">Connexion Administrateur</a>
+                <a href="#" class="admin-link btn-unified">{{ t('admin.login') }}</a>
             </li>
         </ul>
         <div class="menu-right-modern">
-            <img id="music-icon" src="/static/icons/audio_on.png" alt="Toggle Music" class="icon-modern" title="Activer/Désactiver la musique">
+            {{ i18n.lang_switch() }}
+            <img id="music-icon" src="/static/icons/audio_on.png" alt="{{ t('map.toggle_music') }}" class="icon-modern" title="{{ t('map.toggle_music') }}">
             <button id="settings-btn" style="background:none !important;border:none !important;box-shadow:none !important;cursor:pointer;padding:0;">
-                <img src="/static/icons/setting.png" alt="Paramètres" class="icon-modern">
+                <img src="/static/icons/setting.png" alt="{{ t('common.settings') }}" class="icon-modern">
             </button>
         </div>
     </nav>
@@ -156,11 +159,11 @@
             }
 
             // Charge toutes les couches GeoJSON (bâtiments, sentiers, parcs, etc.)
-            loadGeoJsonLayer('/static/data/buildings.geojson', styles.buildings, 'Bâtiments', 'buildings');
-            loadGeoJsonLayer('/static/data/trails.geojson', styles.trails, 'Sentiers', 'trails');
-            loadGeoJsonLayer('/static/data/parcs.geojson', styles.parcs, 'Parcs', 'parcs');
-            loadGeoJsonLayer('/static/data/sports_fields.geojson', styles.sports_fields, 'Terrains de sport', 'sports_fields');
-            loadGeoJsonLayer('/static/data/city_boundary.geojson', styles.city_boundary, 'Limite de la ville', 'city_boundary');
+            loadGeoJsonLayer('/static/data/buildings.geojson', styles.buildings, t('layer.buildings'), 'buildings');
+            loadGeoJsonLayer('/static/data/trails.geojson', styles.trails, t('layer.trails'), 'trails');
+            loadGeoJsonLayer('/static/data/parcs.geojson', styles.parcs, t('layer.parcs'), 'parcs');
+            loadGeoJsonLayer('/static/data/sports_fields.geojson', styles.sports_fields, t('layer.sports_fields'), 'sports_fields');
+            loadGeoJsonLayer('/static/data/city_boundary.geojson', styles.city_boundary, t('layer.city_boundary'), 'city_boundary');
 
             // Affiche ou masque les couches selon les cases à cocher
             document.querySelectorAll('.layer-toggle').forEach(function (checkbox) {
