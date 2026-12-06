@@ -4,7 +4,6 @@
   "common.settings": "Paramètres",
   "common.dark_mode": "Mode sombre",
   "common.language": "Langue",
-
   "home.page_title": "Gestion des incidents de Canmore",
   "home.title_main": "Gestion des incidents de",
   "home.title_accent": "Canmore",
@@ -13,7 +12,6 @@
   "home.btn_report": "Rapport d'incident",
   "home.btn_info": "Recherche d'information",
   "home.image_alt": "Vue de Canmore",
-
   "map.page_title": "Carte interactive - Canmore",
   "map.display_options": "Options d'affichage",
   "map.incident_management": "Gestion des incidents",
@@ -25,7 +23,6 @@
   "layer.buildings": "Bâtiments",
   "layer.sports_fields": "Terrains de sport",
   "layer.city_boundary": "Limite de la ville",
-
   "admin.login": "Connexion Administrateur",
   "admin.mode": "Mode Administrateur",
   "admin.logout": "Déconnexion Admin",
@@ -33,7 +30,6 @@
   "admin.enabled": "Mode administrateur activé! Vous avez 10 minutes avant d'être automatiquement déconnecté.",
   "admin.wrong_password": "Mot de passe incorrect.",
   "admin.expired": "Session administrateur expirée.",
-
   "incident.reported": "Incident signalé",
   "incident.subject": "Sujet",
   "incident.detail": "Détail",
@@ -49,7 +45,6 @@
   "incident.error_delete": "Erreur lors de la suppression",
   "incident.error_load": "Erreur lors du chargement des incidents",
   "incident.outside_canmore": "Vous ne pouvez signaler un incident qu'à l'intérieur de Canmore.",
-
   "form.choose_subject": "Choisissez un sujet",
   "form.choose_detail": "Choisissez un détail",
   "form.subject": "Sujet",
@@ -61,10 +56,8 @@
   "form.too_long": "Le commentaire ne doit pas dépasser 150 mots.",
   "form.select_subject": "Veuillez sélectionner un sujet avant de soumettre le signalement.",
   "form.select_detail": "Veuillez sélectionner un détail avant de soumettre le signalement.",
-
   "realtime.on": "Mise à jour en temps réel ACTIVÉE (Socket.IO)",
   "realtime.off": "Connexion Socket.IO perdue : la mise à jour en temps réel est désactivée.",
-
   "report.page_title": "Rapport des incidents",
   "report.title": "Rapport des incidents",
   "report.export": "Exporter CSV",
@@ -82,7 +75,6 @@
   "report.col_status": "Statut",
   "report.status_solved": "résolu",
   "report.status_unsolved": "non résolu",
-
   "info.page_title": "Portail d'information de Canmore",
   "info.title": "Portail d'information de Canmore",
   "info.parcs_title": "Parcs",
@@ -119,7 +111,6 @@
   "info.park_small": "Petit parc",
   "info.park_medium": "Parc moyen",
   "info.park_large": "Grand parc",
-
   "api.deleted": "Incident supprimé avec succès",
   "api.status_updated": "Statut de l'incident mis à jour avec succès",
   "api.missing_status": "Champ status manquant",
@@ -127,5 +118,6 @@
   "api.missing_fields": "Champs manquants",
   "api.csv_columns": "Le CSV doit contenir les colonnes SUBJECT et DETAILS",
   "api.csv_not_found": "Fichier CSV non trouvé",
-  "api.csv_error": "Erreur lecture CSV: {error}"
+  "api.csv_error": "Erreur lecture CSV: {error}",
+  "demo.notice": "Démo : les données sont réinitialisées toutes les {hours} heures"
 }

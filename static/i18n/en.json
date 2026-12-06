@@ -4,7 +4,6 @@
   "common.settings": "Settings",
   "common.dark_mode": "Dark mode",
   "common.language": "Language",
-
   "home.page_title": "Canmore Incident Management",
   "home.title_main": "Incident Management for",
   "home.title_accent": "Canmore",
@@ -13,7 +12,6 @@
   "home.btn_report": "Incident report",
   "home.btn_info": "Information search",
   "home.image_alt": "View of Canmore",
-
   "map.page_title": "Interactive map - Canmore",
   "map.display_options": "Display options",
   "map.incident_management": "Incident management",
@@ -25,7 +23,6 @@
   "layer.buildings": "Buildings",
   "layer.sports_fields": "Sports fields",
   "layer.city_boundary": "Town boundary",
-
   "admin.login": "Administrator login",
   "admin.mode": "Administrator mode",
   "admin.logout": "Admin logout",
@@ -33,7 +30,6 @@
   "admin.enabled": "Administrator mode enabled! You will be signed out automatically in 10 minutes.",
   "admin.wrong_password": "Incorrect password.",
   "admin.expired": "Administrator session expired.",
-
   "incident.reported": "Reported incident",
   "incident.subject": "Subject",
   "incident.detail": "Detail",
@@ -49,7 +45,6 @@
   "incident.error_delete": "Could not delete the incident",
   "incident.error_load": "Could not load incidents",
   "incident.outside_canmore": "You can only report an incident inside Canmore.",
-
   "form.choose_subject": "Choose a subject",
   "form.choose_detail": "Choose a detail",
   "form.subject": "Subject",
@@ -61,10 +56,8 @@
   "form.too_long": "The comment must not exceed 150 words.",
   "form.select_subject": "Please select a subject before submitting the report.",
   "form.select_detail": "Please select a detail before submitting the report.",
-
   "realtime.on": "Real-time updates ON (Socket.IO)",
   "realtime.off": "Socket.IO connection lost: real-time updates are off.",
-
   "report.page_title": "Incident report",
   "report.title": "Incident report",
   "report.export": "Export CSV",
@@ -82,7 +75,6 @@
   "report.col_status": "Status",
   "report.status_solved": "resolved",
   "report.status_unsolved": "unresolved",
-
   "info.page_title": "Canmore Information Portal",
   "info.title": "Canmore Information Portal",
   "info.parcs_title": "Parks",
@@ -119,7 +111,6 @@
   "info.park_small": "Small park",
   "info.park_medium": "Medium park",
   "info.park_large": "Large park",
-
   "api.deleted": "Incident deleted successfully",
   "api.status_updated": "Incident status updated successfully",
   "api.missing_status": "Missing status field",
@@ -127,5 +118,6 @@
   "api.missing_fields": "Missing fields",
   "api.csv_columns": "The CSV must contain the SUBJECT and DETAILS columns",
   "api.csv_not_found": "CSV file not found",
-  "api.csv_error": "Error reading CSV: {error}"
+  "api.csv_error": "Error reading CSV: {error}",
+  "demo.notice": "Demo: data resets every {hours} hours"
 }

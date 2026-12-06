@@ -56,6 +56,9 @@
             </div>
         </div>
     </div>
+{% if demo_reset_hours %}
+    <div class="demo-notice" role="note">{{ t('demo.notice', hours=demo_reset_hours) }}</div>
+    {% endif %}
     <!-- Contenu principal : recherche et tableau -->
     <div class="main-content">
         <div class="search-bar">

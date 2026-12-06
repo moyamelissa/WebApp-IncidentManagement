@@ -192,3 +192,18 @@ Styles communs pour l'en-tête de navigation de toutes les pages.
 	font-weight: 700;
 	border-bottom: 2px solid #f2994a;
 }
+
+/* Note de démo (données réinitialisées toutes les 24 h) */
+.demo-notice {
+	position: fixed;
+	left: 16px;
+	bottom: 16px;
+	z-index: 1000;
+	padding: 8px 14px;
+	border-radius: 999px;
+	background: rgba(35, 39, 43, 0.85);
+	color: #fff;
+	font-family: 'Montserrat', Arial, sans-serif;
+	font-size: 0.85em;
+	pointer-events: none;
+}

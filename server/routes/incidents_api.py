@@ -12,8 +12,15 @@ import os
 from server.i18n import translate
 
 # Chemin du fichier de base de données SQLite des incidents
-# Assure que le répertoire data/ existe
-DATA_DIR = os.path.join(os.path.dirname(__file__), '../data')
+# Sur Azure App Service, /home/data est un stockage persistant qui survit aux redéploiements.
+# La variable INCIDENTS_DATA_DIR permet de choisir un autre dossier.
+if os.environ.get('INCIDENTS_DATA_DIR'):
+    DATA_DIR = os.environ['INCIDENTS_DATA_DIR']
+elif os.environ.get('WEBSITE_SITE_NAME'):
+    DATA_DIR = '/home/data'
+else:
+    DATA_DIR = os.path.join(os.path.dirname(__file__), '../data')
+# Assure que le répertoire de données existe
 os.makedirs(DATA_DIR, exist_ok=True)
 
 DB_PATH = os.path.join(DATA_DIR, 'incidents.db')
