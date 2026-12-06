@@ -60,3 +60,13 @@ Mode sombre pour l'en-tête de navigation de toutes les pages.
 .dropdown-content label {
 	color: #fff !important;
 }
+
+/* Sélecteur de langue en mode sombre */
+.lang-switch a {
+	color: #b8bec7 !important;
+}
+
+.lang-switch a:hover,
+.lang-switch a.active {
+	color: #fff !important;
+}

@@ -9,24 +9,25 @@ window.showIncidentForm = function(map, latlng) {
     fetch('/api/incident_types')
         .then(res => res.json())
         .then(function(incidentTypes) {
-            var subjectOptions = `<option value="" disabled selected>Choisissez un sujet</option>` +
+            var sep = window.LANG === 'fr' ? ' : ' : ': ';
+            var subjectOptions = `<option value="" disabled selected>${t('form.choose_subject')}</option>` +
                 incidentTypes.map(function(type, idx) {
                     return `<option value="${idx}">${type.subject}</option>`;
                 }).join('');
 
-            var detailsOptions = `<option value="" disabled selected>Choisissez un détail</option>`;
+            var detailsOptions = `<option value="" disabled selected>${t('form.choose_detail')}</option>`;
 
             // Formulaire HTML pour le signalement
             var formHtml = `
                 <form id="incident-comment-form">
-                    <label for="incident-subject">Sujet :</label><br>
+                    <label for="incident-subject">${t('form.subject')}${sep}</label><br>
                     <select id="incident-subject" name="subject">${subjectOptions}</select><br><br>
-                    <label for="incident-detail">Détail :</label><br>
+                    <label for="incident-detail">${t('form.detail')}${sep}</label><br>
                     <select id="incident-detail" name="detail" disabled>${detailsOptions}</select><br><br>
-                    <label for="incident-comment">Commentaires :</label><br>
-                    <textarea id="incident-comment" name="comment" rows="3" cols="25" placeholder="Décrivez l'incident..."></textarea><br>
-                    <div id="word-count" style="font-size: 0.9em; color: #555;">0 / 150 mots</div>
-                    <button type="submit">Envoyer</button>
+                    <label for="incident-comment">${t('form.comments')}${sep}</label><br>
+                    <textarea id="incident-comment" name="comment" rows="3" cols="25" placeholder="${t('form.placeholder')}"></textarea><br>
+                    <div id="word-count" style="font-size: 0.9em; color: #555;">${t('form.word_count', {count: 0})}</div>
+                    <button type="submit">${t('form.submit')}</button>
                 </form>
             `;
             L.popup()
@@ -45,14 +46,14 @@ window.showIncidentForm = function(map, latlng) {
                     subjectSelect.onchange = function() {
                         var idx = subjectSelect.value;
                         if (idx !== "") {
-                            var options = `<option value=\"\" disabled selected>Choisissez un détail</option>` +
+                            var options = `<option value=\"\" disabled selected>${t('form.choose_detail')}</option>` +
                                 incidentTypes[idx].details.map(function(detail) {
                                     return `<option value=\"${detail}\">${detail}</option>`;
                                 }).join('');
                             detailSelect.innerHTML = options;
                             detailSelect.disabled = false;
                         } else {
-                            detailSelect.innerHTML = `<option value=\"\" disabled selected>Choisissez un détail</option>`;
+                            detailSelect.innerHTML = `<option value=\"\" disabled selected>${t('form.choose_detail')}</option>`;
                             detailSelect.disabled = true;
                         }
                     };
@@ -61,7 +62,7 @@ window.showIncidentForm = function(map, latlng) {
                     var updateWordCount = function() {
                         var comment = commentArea.value.trim();
                         var wordCount = comment ? comment.split(/\s+/).filter(Boolean).length : 0;
-                        wordCountDiv.textContent = wordCount + ' / 150 mots';
+                        wordCountDiv.textContent = t('form.word_count', {count: wordCount});
                     };
                     commentArea.addEventListener('input', updateWordCount);
                     updateWordCount();
@@ -72,15 +73,15 @@ window.showIncidentForm = function(map, latlng) {
                         var comment = commentArea.value.trim();
                         var wordCount = comment.split(/\s+/).filter(Boolean).length;
                         if (wordCount > 150) {
-                            alert('Le commentaire ne doit pas dépasser 150 mots.');
+                            alert(t('form.too_long'));
                             return;
                         }
                         if (!subjectSelect.value) {
-                            alert('Veuillez sélectionner un sujet avant de soumettre le signalement.');
+                            alert(t('form.select_subject'));
                             return;
                         }
                         if (!detailSelect.value) {
-                            alert('Veuillez sélectionner un détail avant de soumettre le signalement.');
+                            alert(t('form.select_detail'));
                             return;
                         }
                         // Dépose un marqueur rouge à l'emplacement de l'incident
@@ -93,10 +94,10 @@ window.showIncidentForm = function(map, latlng) {
                             shadowSize: [41, 41]
                         });
                         var marker = L.marker(latlng, {icon: redIcon}).addTo(map);
-                        marker.bindPopup('<b>Incident signalé</b><br>' +
-                            'Sujet : ' + subjectSelect.options[subjectSelect.selectedIndex].text + '<br>' +
-                            'Détail : ' + detailSelect.options[detailSelect.selectedIndex].text + '<br>' +
-                            'Commentaire : ' + commentArea.value.replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                        marker.bindPopup('<b>' + t('incident.reported') + '</b><br>' +
+                            t('incident.subject') + sep + subjectSelect.options[subjectSelect.selectedIndex].text + '<br>' +
+                            t('incident.detail') + sep + detailSelect.options[detailSelect.selectedIndex].text + '<br>' +
+                            t('incident.comment') + sep + commentArea.value.replace(/</g, '&lt;').replace(/>/g, '&gt;')
                         ).openPopup();
                         map.closePopup();
 

@@ -3,33 +3,36 @@
     Page de rapport des incidents pour l'application Canmore Incident Management.
     Statistiques, recherche, export et mise à jour en temps réel.
 -->
+{% import "_i18n.html" as i18n with context %}
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ lang }}">
 <head>
     <meta charset="UTF-8">
-    <title>Rapport des incidents</title>
+    <title>{{ t('report.page_title') }}</title>
     <!-- Feuilles de style et bibliothèques -->
     <link rel="stylesheet" href="/static/css/style_header.css">
     <link rel="stylesheet" href="/static/css/style_report.css">
     <link rel="stylesheet" href="/static/css/style_header_dark.css" id="header-dark-css" disabled>
     <link rel="stylesheet" href="/static/css/style_report_dark.css" id="dark-css" disabled>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    {{ i18n.client_script() }}
 </head>
 <body>
     <!-- En-tête de navigation unifié -->
     <nav class="top-menu-modern">
         <div class="menu-left-modern">
-            <a href="/" class="back-icon-modern" title="Retour à l'accueil">
-                <img src="/static/icons/back_simple.png" alt="Retour à l'accueil">
+            <a href="/" class="back-icon-modern" title="{{ t('common.back_home') }}">
+                <img src="/static/icons/back_simple.png" alt="{{ t('common.back_home') }}">
             </a>
-            <span class="menu-title-modern">Rapport des incidents</span>
+            <span class="menu-title-modern">{{ t('report.title') }}</span>
         </div>
         <div class="menu-center-modern">
         </div>
         <div class="menu-right-modern">
-            <button class="export-btn btn-unified" id="export-btn">Export CSV</button>
+            {{ i18n.lang_switch() }}
+            <button class="export-btn btn-unified" id="export-btn">{{ t('report.export') }}</button>
             <button id="settings-btn" style="background:none !important;border:none !important;box-shadow:none !important;cursor:pointer;padding:0;margin-left:12px;">
-                <img src="/static/icons/setting.png" alt="Paramètres" class="icon-modern">
+                <img src="/static/icons/setting.png" alt="{{ t('common.settings') }}" class="icon-modern">
             </button>
         </div>
     </nav>
@@ -37,36 +40,36 @@
     <div style="padding: 12px 32px 0 32px;">
         <div class="summary-cards">
             <div class="summary-card">
-                <div class="label">Incidents résolus</div>
+                <div class="label">{{ t('report.resolved_incidents') }}</div>
                 <div class="value" id="resolved-count">0</div>
-                <div class="sub">Résolus</div>
+                <div class="sub">{{ t('report.resolved') }}</div>
             </div>
             <div class="summary-card">
-                <div class="label">Incidents non résolus</div>
+                <div class="label">{{ t('report.unresolved_incidents') }}</div>
                 <div class="value" id="unresolved-count">0</div>
-                <div class="sub red">Non résolus</div>
+                <div class="sub red">{{ t('report.unresolved') }}</div>
             </div>
             <div class="summary-card">
-                <div class="label">Total incidents</div>
+                <div class="label">{{ t('report.total_incidents') }}</div>
                 <div class="value" id="total-count">0</div>
-                <div class="sub gray">Total</div>
+                <div class="sub gray">{{ t('report.total') }}</div>
             </div>
         </div>
     </div>
     <!-- Contenu principal : recherche et tableau -->
     <div class="main-content">
         <div class="search-bar">
-            <input type="text" id="search-input" placeholder="Rechercher par type, description, statut...">
+            <input type="text" id="search-input" placeholder="{{ t('report.search_placeholder') }}">
         </div>
         <div class="table-container">
             <table id="incident-table">
                 <thead>
                     <tr>
-                        <th>ID</th>
-                        <th>Type</th>
-                        <th>Description</th>
-                        <th>Date</th>
-                        <th>Statut</th>
+                        <th>{{ t('report.col_id') }}</th>
+                        <th>{{ t('report.col_type') }}</th>
+                        <th>{{ t('report.col_description') }}</th>
+                        <th>{{ t('report.col_date') }}</th>
+                        <th>{{ t('report.col_status') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -98,19 +101,19 @@
         const tbody = document.querySelector('#incident-table tbody');
         tbody.innerHTML = data.map(inc => {
             let statusClass = '';
-            let statusFr = inc.status;
+            let statusText = inc.status;
             if (inc.status === 'solved' || inc.status === 'résolu') {
                 statusClass = 'paid';
-                statusFr = 'résolu';
+                statusText = t('report.status_solved');
             } else if (inc.status === 'unsolved' || inc.status === 'non résolu') {
                 statusClass = 'outstanding';
-                statusFr = 'non résolu';
+                statusText = t('report.status_unsolved');
             } else {
                 statusClass = 'pending';
             }
             // Normaliser la date au format AAAA-MM-JJ
             let dateOnly = inc.timestamp ? inc.timestamp.split('T')[0] : '';
-            return `<tr><td>${inc.id}</td><td>${inc.type}</td><td>${inc.description}</td><td>${dateOnly}</td><td class="status ${statusClass}">${statusFr}</td></tr>`;
+            return `<tr><td>${inc.id}</td><td>${tData(inc.type)}</td><td>${tData(inc.description)}</td><td>${dateOnly}</td><td class="status ${statusClass}">${statusText}</td></tr>`;
         }).join('');
     }
 
@@ -155,7 +158,9 @@
             }
             return (
                 (inc.type || '').toString().toLowerCase().includes(val) ||
+                tData(inc.type).toLowerCase().includes(val) ||
                 (inc.description || '').toString().toLowerCase().includes(val) ||
+                tData(inc.description).toLowerCase().includes(val) ||
                 matchStatus ||
                 dateOnly.includes(val)
             );
@@ -168,10 +173,10 @@
     // =========================
     document.getElementById('export-btn').addEventListener('click', function() {
         // Ajoute un BOM UTF-8 pour que Excel lise correctement les accents
-        let csv = '\ufeffID,Type,Description,Date,Statut\n';
+        let csv = '\ufeff' + [t('report.col_id'), t('report.col_type'), t('report.col_description'), t('report.col_date'), t('report.col_status')].join(',') + '\n';
         allIncidents.forEach(inc => {
-            const type = (inc.type || '').toString().replace(/"/g, '""');
-            const description = (inc.description || '').toString().replace(/"/g, '""');
+            const type = tData(inc.type).toString().replace(/"/g, '""');
+            const description = tData(inc.description).toString().replace(/"/g, '""');
             // Format date: dd/mm/yyyy (friendly, no time)
             let date = '';
             if (inc.timestamp) {
@@ -181,7 +186,9 @@
                 const year = d.getFullYear();
                 date = `${day}/${month}/${year}`;
             }
-            const status = (inc.status || '').toString();
+            const rawStatus = (inc.status || '').toString();
+            const status = (rawStatus === 'solved' || rawStatus === 'résolu') ? t('report.status_solved')
+                : (rawStatus === 'unsolved' || rawStatus === 'non résolu') ? t('report.status_unsolved') : rawStatus;
             csv += `${inc.id},"${type}","${description}",${date},${status}\n`;
         });
         const blob = new Blob([csv], {type: 'text/csv;charset=utf-8;'});

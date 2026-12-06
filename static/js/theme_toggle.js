@@ -5,6 +5,9 @@
  */
 
 function initThemeToggle({darkCss, storageKey, icon, iconClass, defaultMode = 'light'}) {
+    var tr = (typeof window.t === 'function') ? window.t : function(key) {
+        return {'common.settings': 'Settings', 'common.dark_mode': 'Dark mode'}[key] || key;
+    };
     // Création du bouton paramètres et du modal si absents
     storageKey = storageKey || 'darkModeGlobal';
     document.addEventListener('DOMContentLoaded', function() {
@@ -12,7 +15,7 @@ function initThemeToggle({darkCss, storageKey, icon, iconClass, defaultMode = 'l
         if (!settingsBtn) {
             settingsBtn = document.createElement('button');
             settingsBtn.id = 'settings-btn';
-            settingsBtn.title = 'Paramètres';
+            settingsBtn.title = tr('common.settings');
             settingsBtn.style.background = 'none';
             settingsBtn.style.border = 'none';
             settingsBtn.style.cursor = 'pointer';
@@ -24,7 +27,7 @@ function initThemeToggle({darkCss, storageKey, icon, iconClass, defaultMode = 'l
             settingsBtn.style.zIndex = '10001';
             let img = document.createElement('img');
             img.src = icon;
-            img.alt = 'Paramètres';
+            img.alt = tr('common.settings');
             img.className = iconClass;
             img.style.width = '28px';
             img.style.height = '28px';
@@ -77,7 +80,7 @@ function initThemeToggle({darkCss, storageKey, icon, iconClass, defaultMode = 'l
             closeBtn.style.cursor = 'pointer';
             modalContent.appendChild(closeBtn);
             let h2 = document.createElement('h2');
-            h2.textContent = 'Paramètres';
+            h2.textContent = tr('common.settings');
             h2.style.marginTop = '0';
             modalContent.appendChild(h2);
             let label = document.createElement('label');
@@ -91,7 +94,7 @@ function initThemeToggle({darkCss, storageKey, icon, iconClass, defaultMode = 'l
             darkToggle.style.marginRight = '12px';
             darkToggle.style.transform = 'scale(1.2)';
             label.appendChild(darkToggle);
-            label.appendChild(document.createTextNode(' Mode sombre'));
+            label.appendChild(document.createTextNode(' ' + tr('common.dark_mode')));
             modalContent.appendChild(label);
             settingsModal.appendChild(modalContent);
             document.body.appendChild(settingsModal);
