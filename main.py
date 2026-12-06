@@ -42,6 +42,11 @@ app.register_blueprint(info_bp)              # Informations
 from server import i18n
 i18n.init_app(app)
 
+# Démo publique : remplace les incidents par des exemples toutes les 24 h sur Azure
+from server import demo_reset
+from server.routes.incidents_api import DB_PATH
+demo_reset.init_app(app, DB_PATH)
+
 # Démarrage du serveur Flask (en mode debug pour le développement)
 if __name__ == "__main__":
     print("Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)")
