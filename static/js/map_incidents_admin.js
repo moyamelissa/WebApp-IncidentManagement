@@ -10,7 +10,7 @@ window.disableAdminMode = function() {
     localStorage.removeItem('adminLoginTime');
     var adminBtn = document.querySelector('.admin-link');
     if (adminBtn) {
-        adminBtn.textContent = 'Connexion Administrateur';
+        adminBtn.textContent = t('admin.login');
         adminBtn.style.color = '';
     }
     location.reload();
@@ -19,19 +19,19 @@ window.disableAdminMode = function() {
 // Activation du mode admin
 window.isAdmin = localStorage.getItem('isAdmin') === 'true';
 window.enableAdminMode = function() {
-    const password = window.prompt('Entrez le mot de passe administrateur :');
+    const password = window.prompt(t('admin.password_prompt'));
     if (password === 'canmore') {
         window.isAdmin = true;
         localStorage.setItem('isAdmin', 'true');
         // Stocke l'heure de connexion (en ms)
         localStorage.setItem('adminLoginTime', Date.now().toString());
-        alert('Mode administrateur activé! Vous avez 10 minutes avant d\'être automatiquement déconnecté.');
+        alert(t('admin.enabled'));
         // Rafraîchit la page pour afficher les contrôles admin
         if (window.map) {
             location.reload();
         }
     } else {
-        alert('Mot de passe incorrect.');
+        alert(t('admin.wrong_password'));
     }
 };
 
@@ -47,7 +47,7 @@ window.addEventListener('DOMContentLoaded', function() {
             setInterval(function() {
                 var loginTime = parseInt(localStorage.getItem('adminLoginTime'), 10);
                 if (window.isAdmin && loginTime && (Date.now() - loginTime > 600000)) {
-                    alert('Session administrateur expirée.');
+                    alert(t('admin.expired'));
                     window.disableAdminMode();
                 }
             }, 60000); // vérifie chaque minute
@@ -86,7 +86,7 @@ window.addEventListener('DOMContentLoaded', function() {
         }
         if (adminBtn) {
             if (window.isAdmin) {
-                adminBtn.textContent = 'Mode Administrateur';
+                adminBtn.textContent = t('admin.mode');
                 adminBtn.style.color = 'green';
                 // Ajoute le bouton de déconnexion admin si absent
                 if (!document.getElementById('admin-logout-btn')) {
@@ -94,7 +94,7 @@ window.addEventListener('DOMContentLoaded', function() {
                     var logoutBtn = document.createElement('button');
                     logoutBtn.id = 'admin-logout-btn';
                     logoutBtn.className = 'btn-unified';
-                    logoutBtn.textContent = 'Déconnexion Admin';
+                    logoutBtn.textContent = t('admin.logout');
                     li.appendChild(logoutBtn);
                     var adminLi = adminBtn.parentNode;
                     adminLi.parentNode.insertBefore(li, adminLi.nextSibling);
@@ -115,7 +115,7 @@ window.addEventListener('DOMContentLoaded', function() {
                     }, 1000);
                 }
             } else {
-                adminBtn.textContent = 'Connexion Administrateur';
+                adminBtn.textContent = t('admin.login');
                 adminBtn.style.color = '';
                 var logoutBtn = document.getElementById('admin-logout-btn');
                 if (logoutBtn && logoutBtn.parentNode) logoutBtn.parentNode.remove();

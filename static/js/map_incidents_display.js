@@ -41,26 +41,27 @@ window.displayAllIncidents = function(map) {
                 if (incident.timestamp) {
                     var date = new Date(incident.timestamp);
                     var options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
-                    formattedTime = date.toLocaleDateString('fr-FR', options);
+                    formattedTime = date.toLocaleDateString(window.LOCALE, options);
                 }
 
                 // Construit le HTML du popup pour chaque incident
-                var popupHtml = '<b>Incident signalé</b><br>' +
-                    'Sujet : ' + (incident.type || '') + '<br>' +
-                    'Détail : ' + (incident.description || '') + '<br>' +
-                    'Horodatage : ' + (formattedTime || incident.timestamp || '') + '<br>';
+                var sep = window.LANG === 'fr' ? ' : ' : ': ';
+                var popupHtml = '<b>' + t('incident.reported') + '</b><br>' +
+                    t('incident.subject') + sep + tData(incident.type) + '<br>' +
+                    t('incident.detail') + sep + tData(incident.description) + '<br>' +
+                    t('incident.timestamp') + sep + (formattedTime || incident.timestamp || '') + '<br>';
 
                 // Si admin, ajoute le menu déroulant de statut et le bouton de mise à jour
                 if (window.isAdmin) {
                     popupHtml +=
                         '<div style="margin-top:8px">' +
-                        '<label for="status-select-' + incident.id + '">Statut :</label> ' +
+                        '<label for="status-select-' + incident.id + '">' + t('incident.status') + sep + '</label> ' +
                         '<select id="status-select-' + incident.id + '" style="margin-left:4px;padding:4px 8px;border-radius:4px;border:1px solid #ccc !important;background:#fff !important;color:#333 !important;">' +
-                        '<option value="unsolved"' + (!isSolved ? ' selected' : '') + '>Non résolu</option>' +
-                        '<option value="solved"' + (isSolved ? ' selected' : '') + '>Résolu</option>' +
+                        '<option value="unsolved"' + (!isSolved ? ' selected' : '') + '>' + t('incident.unsolved') + '</option>' +
+                        '<option value="solved"' + (isSolved ? ' selected' : '') + '>' + t('incident.solved') + '</option>' +
                         '</select><br><br>' +
-                        '<button id="update-status-btn-' + incident.id + '" class="admin-status-btn" style="background:#6c757d !important;color:white !important;border:none !important;padding:6px 12px;border-radius:4px;cursor:pointer;font-weight:500;">Mettre à jour le statut</button> ' +
-                        '<button id="delete-incident-btn-' + incident.id + '" class="admin-delete-btn" style="background:#d32f2f !important;color:white !important;border:none !important;padding:6px 12px;border-radius:4px;cursor:pointer;font-weight:500;">Supprimer</button>' +
+                        '<button id="update-status-btn-' + incident.id + '" class="admin-status-btn" style="background:#6c757d !important;color:white !important;border:none !important;padding:6px 12px;border-radius:4px;cursor:pointer;font-weight:500;">' + t('incident.update_status') + '</button> ' +
+                        '<button id="delete-incident-btn-' + incident.id + '" class="admin-delete-btn" style="background:#d32f2f !important;color:white !important;border:none !important;padding:6px 12px;border-radius:4px;cursor:pointer;font-weight:500;">' + t('incident.delete') + '</button>' +
                         '</div>';
                 }
 
@@ -82,7 +83,7 @@ window.displayAllIncidents = function(map) {
                                     body: JSON.stringify({ status: newStatus })
                                 })
                                 .then(res => {
-                                    if (!res.ok) throw new Error('Erreur lors de la mise à jour du statut');
+                                    if (!res.ok) throw new Error(t('incident.error_update'));
                                     return res.json();
                                 })
                                 .then(data => {
@@ -100,25 +101,25 @@ window.displayAllIncidents = function(map) {
                                     marker.closePopup(); // Ferme le popup après la mise à jour
                                 })
                                 .catch(err => {
-                                    alert('Erreur lors de la mise à jour du statut: ' + err.message);
+                                    alert(err.message);
                                 });
                             };
                         }
                         if (delBtn) {
                             delBtn.onclick = function() {
-                                if (confirm('Êtes-vous sûr de vouloir supprimer cet incident ?')) {
+                                if (confirm(t('incident.confirm_delete'))) {
                                     fetch('/api/incidents/' + incident.id, {
                                         method: 'DELETE'
                                     })
                                     .then(res => {
-                                        if (!res.ok) throw new Error('Erreur lors de la suppression');
+                                        if (!res.ok) throw new Error(t('incident.error_delete'));
                                         return res.json();
                                     })
                                     .then(data => {
                                         marker.remove(); // Retire le marqueur après suppression
                                     })
                                     .catch(err => {
-                                        alert('Erreur lors de la suppression: ' + err.message);
+                                        alert(err.message);
                                     });
                                 }
                             };
@@ -128,6 +129,6 @@ window.displayAllIncidents = function(map) {
             });
         })
         .catch(err => {
-            console.error('Erreur lors du chargement des incidents :', err);
+            console.error(t('incident.error_load'), err);
         });
 };

@@ -3,12 +3,13 @@
     Page d'accueil de l'application Canmore Incident Management.
     Accès à la carte interactive, au rapport d'incident et à la recherche d'adresse.
 -->
+{% import "_i18n.html" as i18n with context %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestion des incidents de Canmore</title>
+    <title>{{ t('home.page_title') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
@@ -19,19 +20,20 @@
     <div class="container">
         <div class="left-panel">
             <div class="img-box">
-                <img src="{{ url_for('static', filename='img/home.jpg') }}" alt="Home Image" class="main-img">
+                <img src="{{ url_for('static', filename='img/home.jpg') }}" alt="{{ t('home.image_alt') }}" class="main-img">
             </div>
         </div>
         <div class="right-panel">
+            {{ i18n.lang_switch('lang-switch-home') }}
             <h1 class="title">
-                <span class="title-main">Gestion des incidents de</span>
-                <span class="title-accent">Canmore</span>
+                <span class="title-main">{{ t('home.title_main') }}</span>
+                <span class="title-accent">{{ t('home.title_accent') }}</span>
             </h1>
-            <p class="intro-text">Contribuez à garder Canmore sécuritaire en signalant les problèmes et en suivant leur résolution.</p>
+            <p class="intro-text">{{ t('home.intro') }}</p>
             <div class="button-group">
-                <a href="{{ url_for('map.map') }}" class="main-btn main-btn-large">Carte interactive <span class="chevron">&gt;</span></a>
-                <a href="{{ url_for('report.report') }}" class="main-btn main-btn-large">Rapport d'incident <span class="chevron">&gt;</span></a>
-                <a href="{{ url_for('info.info') }}" class="main-btn main-btn-large">Recherche d'information <span class="chevron">&gt;</span></a>
+                <a href="{{ url_for('map.map') }}" class="main-btn main-btn-large">{{ t('home.btn_map') }} <span class="chevron">&gt;</span></a>
+                <a href="{{ url_for('report.report') }}" class="main-btn main-btn-large">{{ t('home.btn_report') }} <span class="chevron">&gt;</span></a>
+                <a href="{{ url_for('info.info') }}" class="main-btn main-btn-large">{{ t('home.btn_info') }} <span class="chevron">&gt;</span></a>
             </div>
         </div>
     </div>

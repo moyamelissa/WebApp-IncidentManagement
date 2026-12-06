@@ -3,66 +3,69 @@
     Portail d'information de l'application Canmore Incident Management.
     Recherche d'adresses, parcs, bâtiments, sentiers et terrains de sport.
 -->
+{% import "_i18n.html" as i18n with context %}
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ lang }}">
 <head>
     <meta charset="UTF-8">
-    <title>Portail d’information de Canmore</title>
+    <title>{{ t('info.page_title') }}</title>
     <!-- Feuilles de style principales et mode sombre -->
     <link rel="stylesheet" href="/static/css/style_header.css">
     <link rel="stylesheet" href="/static/css/style_info.css">
     <link rel="stylesheet" href="/static/css/style_header_dark.css" id="header-dark-css" disabled>
     <link rel="stylesheet" href="/static/css/style_info_dark.css" id="dark-css" disabled>
+    {{ i18n.client_script() }}
 </head>
 <body>
     <!-- En-tête de navigation unifié -->
     <nav class="top-menu-modern">
         <div class="menu-left-modern">
-            <a href="/" class="back-icon-modern" title="Retour à l'accueil">
-                <img src="/static/icons/back_simple.png" alt="Retour à l'accueil">
+            <a href="/" class="back-icon-modern" title="{{ t('common.back_home') }}">
+                <img src="/static/icons/back_simple.png" alt="{{ t('common.back_home') }}">
             </a>
-            <span class="menu-title-modern">Portail d'information de Canmore</span>
+            <span class="menu-title-modern">{{ t('info.title') }}</span>
         </div>
         <div class="menu-center-modern">
         </div>
         <div class="menu-right-modern">
+            {{ i18n.lang_switch() }}
             <button id="settings-btn" style="background:none !important;border:none !important;box-shadow:none !important;cursor:pointer;padding:0;">
-                <img src="/static/icons/setting.png" alt="Paramètres" class="icon-modern">
+                <img src="/static/icons/setting.png" alt="{{ t('common.settings') }}" class="icon-modern">
             </button>
         </div>
     </nav>
     <!-- Cartes de fonctionnalités (parcs, bâtiments, etc.) -->
     <div id="feature-cards" class="feature-cards-vertical" style="margin-bottom:32px;">
         <div class="feature-card" data-type="parcs">
-            <img src="/static/icons/parcs.png" alt="Parcs" class="feature-icon">
-            <div class="feature-title">Parcs</div>
-            <div class="feature-desc">Trouvez un parc de Canmore</div>
+            <img src="/static/icons/parcs.png" alt="" class="feature-icon">
+            <div class="feature-title">{{ t('info.parcs_title') }}</div>
+            <div class="feature-desc">{{ t('info.parcs_desc') }}</div>
         </div>
         <div class="feature-card" data-type="buildings">
-            <img src="/static/icons/buildings.png" alt="Bâtiments" class="feature-icon">
-            <div class="feature-title">Bâtiments</div>
-            <div class="feature-desc">Recherchez un bâtiment public</div>
+            <img src="/static/icons/buildings.png" alt="" class="feature-icon">
+            <div class="feature-title">{{ t('info.buildings_title') }}</div>
+            <div class="feature-desc">{{ t('info.buildings_desc') }}</div>
         </div>
         <div class="feature-card" data-type="trails">
-            <img src="/static/icons/trails.png" alt="Sentiers" class="feature-icon">
-            <div class="feature-title">Sentiers</div>
-            <div class="feature-desc">Explorez les sentiers de la ville</div>
+            <img src="/static/icons/trails.png" alt="" class="feature-icon">
+            <div class="feature-title">{{ t('info.trails_title') }}</div>
+            <div class="feature-desc">{{ t('info.trails_desc') }}</div>
         </div>
         <div class="feature-card" data-type="sports_fields">
-            <img src="/static/icons/sports_fields.png" alt="Terrains de sport" class="feature-icon">
-            <div class="feature-title">Terrains de sport</div>
-            <div class="feature-desc">Trouvez un terrain de sport</div>
+            <img src="/static/icons/sports_fields.png" alt="" class="feature-icon">
+            <div class="feature-title">{{ t('info.sports_fields_title') }}</div>
+            <div class="feature-desc">{{ t('info.sports_fields_desc') }}</div>
         </div>
         <div class="feature-card" data-type="addresses">
-            <img src="/static/icons/addresses.png" alt="Adresses" class="feature-icon">
-            <div class="feature-title">Adresses</div>
-            <div class="feature-desc">Recherchez une adresse précise</div>
+            <img src="/static/icons/addresses.png" alt="" class="feature-icon">
+            <div class="feature-title">{{ t('info.addresses_title') }}</div>
+            <div class="feature-desc">{{ t('info.addresses_desc') }}</div>
         </div>
     </div>
     <!-- Barre de recherche et suggestions -->
     <div class="search-bar" id="search-bar-container" style="display:none;">
-        <input type="text" id="search-input" placeholder="Commencez à taper...">
-        <button id="search-btn" class="btn-unified">Rechercher</button>
+        <input type="text" id="search-input" placeholder="{{ t('info.start_typing') }}">
+        <button id="search-btn" class="btn-unified">{{ t('info.search') }}</button>
     </div>
     <div id="suggestions"></div>
     <div id="result"></div>
@@ -70,12 +73,20 @@
     <script>
     // CSV config for each feature
     const csvConfig = {
-        parcs: { file: '/static/data/parcs.csv', key: 'PARK_NAME', label: 'Nom du parc', fields: ['PARK_NAME','FID','Shape_area','Shape_len'] },
-        buildings: { file: '/static/data/buildings.csv', key: 'FAC_NAME', label: 'Nom du bâtiment', fields: ['FID','FAC_TYPE','FAC_NAME'] },
-        trails: { file: '/static/data/trails.csv', key: 'NAME1', label: 'Nom du sentier', fields: ['FID','NAME1','WIDTH','MATERIAL','Shape_len'] },
-        sports_fields: { file: '/static/data/sports_fields.csv', key: 'Location', label: 'Nom ou emplacement du terrain', fields: ['FID','Location','Shape_area','Shape_len'] },
-        addresses: { file: '/static/data/Addresses.csv', key: 'FullCivicA', label: 'Adresse complète', fields: ['FullCivicA','FID','UnitNumber','AddressNum','StreetName'] }
+        parcs: { file: '/static/data/parcs.csv', key: 'PARK_NAME', label: t('info.label_parcs'), fields: ['PARK_NAME','FID','Shape_area','Shape_len'] },
+        buildings: { file: '/static/data/buildings.csv', key: 'FAC_NAME', label: t('info.label_buildings'), fields: ['FID','FAC_TYPE','FAC_NAME'] },
+        trails: { file: '/static/data/trails.csv', key: 'NAME1', label: t('info.label_trails'), fields: ['FID','NAME1','WIDTH','MATERIAL','Shape_len'] },
+        sports_fields: { file: '/static/data/sports_fields.csv', key: 'Location', label: t('info.label_sports_fields'), fields: ['FID','Location','Shape_area','Shape_len'] },
+        addresses: { file: '/static/data/Addresses.csv', key: 'FullCivicA', label: t('info.label_addresses'), fields: ['FullCivicA','FID','UnitNumber','AddressNum','StreetName'] }
     };
+    // Field label with the right punctuation: "Name:" in English, "Nom :" in French
+    function label(key) {
+        const text = key.indexOf('.') > -1 ? t(key) : key;
+        return LANG === 'fr' ? text + ' :' : text + ':';
+    }
+    function escapeHtml(text) {
+        return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
     let dataCache = {};
     let currentType = null;
     // Analyse le texte CSV et retourne un tableau d'objets
@@ -124,7 +135,7 @@
         card.onclick = function() {
             currentType = this.getAttribute('data-type');
             document.getElementById('search-bar-container').style.display = '';
-            document.getElementById('search-input').placeholder = 'Commencez à taper ' + csvConfig[currentType].label.toLowerCase() + '...';
+            document.getElementById('search-input').placeholder = t('info.start_typing_label', {label: csvConfig[currentType].label});
             document.getElementById('suggestions').innerHTML = '';
             document.getElementById('result').innerHTML = '';
             document.getElementById('search-input').value = '';
@@ -143,7 +154,7 @@
                 suggestionsDiv.innerHTML = '<ul style="list-style:none;padding:0;">' +
                     matches.map(m => `<li style='padding:4px 0;cursor:pointer;' onclick='selectSuggestion("${m[csvConfig[currentType].key].replace(/"/g, '&quot;')}")'>${m[csvConfig[currentType].key]}</li>`).join('') + '</ul>';
             } else {
-                suggestionsDiv.innerHTML = '<div class="not-found">Aucune suggestion trouvée.</div>';
+                suggestionsDiv.innerHTML = '<div class="not-found">' + t('info.no_suggestion') + '</div>';
             }
         });
     });
@@ -165,37 +176,37 @@
                 if(currentType === 'parcs') {
                     // Détermine la catégorie de taille selon Shape_len
                     let len = parseFloat(found['Shape_len']);
-                    let size = 'Petit';
-                    if(len > 1200) size = 'Grand';
-                    else if(len > 700) size = 'Moyen';
-                    html += `<b>Nom :</b> ${found['PARK_NAME']}<br>`;
-                    html += `<b>Catégorie :</b> ${size} parc<br>`;
-                    html += `<b>Longueur :</b> ${found['Shape_len']} m<br>`;
-                    html += `<b>Superficie :</b> ${found['Shape_area']} m²<br>`;
+                    let size = t('info.park_small');
+                    if(len > 1200) size = t('info.park_large');
+                    else if(len > 700) size = t('info.park_medium');
+                    html += `<b>${label('info.name')}</b> ${found['PARK_NAME']}<br>`;
+                    html += `<b>${label('info.category')}</b> ${size}<br>`;
+                    html += `<b>${label('info.length')}</b> ${found['Shape_len']} m<br>`;
+                    html += `<b>${label('info.area')}</b> ${found['Shape_area']} m²<br>`;
                 } else if(currentType === 'buildings') {
-                    html += `<b>FID :</b> ${found['FID']}<br>`;
-                    html += `<b>Type de bâtiment :</b> ${found['FAC_TYPE']}<br>`;
-                    html += `<b>Nom de la facilité :</b> ${found['FAC_NAME']}<br>`;
+                    html += `<b>${label('FID')}</b> ${found['FID']}<br>`;
+                    html += `<b>${label('info.building_type')}</b> ${found['FAC_TYPE']}<br>`;
+                    html += `<b>${label('info.facility_name')}</b> ${found['FAC_NAME']}<br>`;
                 } else if(currentType === 'trails') {
-                    html += `<b>FID :</b> ${found['FID']}<br>`;
-                    html += `<b>Nom du sentier :</b> ${found['NAME1'] || '(non nommé)'}<br>`;
-                    html += `<b>Largeur :</b> ${found['WIDTH'] || 'N/A'} m<br>`;
-                    html += `<b>Matériau :</b> ${found['MATERIAL'] || 'N/A'}<br>`;
-                    html += `<b>Longueur :</b> ${found['Shape_len'] || 'N/A'} m<br>`;
+                    html += `<b>${label('FID')}</b> ${found['FID']}<br>`;
+                    html += `<b>${label('info.trail_name')}</b> ${found['NAME1'] || t('info.unnamed')}<br>`;
+                    html += `<b>${label('info.width')}</b> ${found['WIDTH'] || 'N/A'} m<br>`;
+                    html += `<b>${label('info.material')}</b> ${found['MATERIAL'] || 'N/A'}<br>`;
+                    html += `<b>${label('info.length')}</b> ${found['Shape_len'] || 'N/A'} m<br>`;
                 } else if(currentType === 'sports_fields') {
-                    html += `<b>FID :</b> ${found['FID']}<br>`;
-                    html += `<b>Emplacement :</b> ${found['Location']}<br>`;
-                    html += `<b>Superficie :</b> ${found['Shape_area']} m²<br>`;
-                    html += `<b>Longueur :</b> ${found['Shape_len']} m<br>`;
+                    html += `<b>${label('FID')}</b> ${found['FID']}<br>`;
+                    html += `<b>${label('info.location')}</b> ${found['Location']}<br>`;
+                    html += `<b>${label('info.area')}</b> ${found['Shape_area']} m²<br>`;
+                    html += `<b>${label('info.length')}</b> ${found['Shape_len']} m<br>`;
                 } else {
                     csvConfig[currentType].fields.forEach(f => {
-                        html += `<b>${f} :</b> ${found[f] || ''}<br>`;
+                        html += `<b>${label(f)}</b> ${found[f] || ''}<br>`;
                     });
                 }
                 html += `</div>`;
                 resultDiv.innerHTML = html;
             } else {
-                resultDiv.innerHTML = `<div class='not-found'>Aucun résultat exact trouvé pour \"${query}\".</div>`;
+                resultDiv.innerHTML = `<div class='not-found'>${t('info.no_result', {query: escapeHtml(query)})}</div>`;
             }
         });
     }

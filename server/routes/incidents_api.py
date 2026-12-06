@@ -9,6 +9,7 @@ import requests
 from flask import Blueprint, request, jsonify, current_app
 import sqlite3
 import os
+from server.i18n import translate
 
 # Chemin du fichier de base de données SQLite des incidents
 # Assure que le répertoire data/ existe
@@ -68,7 +69,7 @@ def delete_incident(incident_id):
         current_app.socketio.emit('incident_deleted', {'id': incident_id})
     except Exception as e:
         print(f"Socket.IO notification failed: {e}")
-    return jsonify({'message': 'Incident supprimé avec succès'}), 200
+    return jsonify({'message': translate('api.deleted')}), 200
 
 @incidents_api.route('/api/incidents/<int:incident_id>', methods=['PATCH'])
 def update_incident_status(incident_id):
@@ -81,7 +82,7 @@ def update_incident_status(incident_id):
     print(f"Données reçues : {data}", file=sys.stderr)
     if 'status' not in data:
         print("Champ status manquant", file=sys.stderr)
-        return jsonify({'error': 'Champ status manquant'}), 400
+        return jsonify({'error': translate('api.missing_status')}), 400
     conn = get_db_connection()
     conn.execute('UPDATE incidents SET status = ? WHERE id = ?', (data['status'], incident_id))
     conn.commit()
@@ -92,7 +93,7 @@ def update_incident_status(incident_id):
         current_app.socketio.emit('incident_updated', {'id': incident_id, 'status': data['status']})
     except Exception as e:
         print(f"Socket.IO notification failed: {e}")
-    return jsonify({'message': "Statut de l'incident mis à jour avec succès"}), 200
+    return jsonify({'message': translate('api.status_updated')}), 200
 
 @incidents_api.route('/api/incidents', methods=['POST'])
 def add_incident():
@@ -102,7 +103,7 @@ def add_incident():
     data = request.get_json()
     required_fields = ['type', 'description', 'latitude', 'longitude', 'timestamp']
     if not all(field in data for field in required_fields):
-        return jsonify({'error': 'Champs manquants'}), 400
+        return jsonify({'error': translate('api.missing_fields')}), 400
     status = data.get('status', 'unsolved')
     conn = get_db_connection()
     conn.execute(
@@ -123,7 +124,7 @@ def add_incident():
         })
     except Exception as e:
         print(f"Socket.IO notification failed: {e}")
-    return jsonify({'message': 'Incident ajouté avec succès'}), 201
+    return jsonify({'message': translate('api.added')}), 201
 
 @incidents_api.route('/api/incidents', methods=['GET'])
 def get_incidents():

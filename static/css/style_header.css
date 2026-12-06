@@ -165,3 +165,30 @@ Styles communs pour l'en-tête de navigation de toutes les pages.
 	margin-right: 8px;
 }
 
+
+/* Sélecteur de langue EN | FR */
+.lang-switch {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-family: 'Montserrat', Arial, sans-serif;
+	font-size: 0.95em;
+	color: #8a8f98;
+}
+
+.lang-switch a {
+	color: #5f6670;
+	text-decoration: none;
+	font-weight: 500;
+	padding: 4px 2px;
+}
+
+.lang-switch a:hover {
+	color: #23272b;
+}
+
+.lang-switch a.active {
+	color: #23272b;
+	font-weight: 700;
+	border-bottom: 2px solid #f2994a;
+}

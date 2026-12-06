@@ -36,7 +36,7 @@ function isInsideCanmore(latlng) {
 window.showError = function(map, latlng) {
     L.popup()
         .setLatLng(latlng)
-        .setContent('<span style="color:red">Vous ne pouvez signaler un incident qu\'à l\'intérieur de Canmore.</span>')
+        .setContent('<span style="color:red">' + t('incident.outside_canmore') + '</span>')
         .openOn(map);
 };
 
