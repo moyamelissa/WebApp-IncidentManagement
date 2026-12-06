@@ -1,6 +1,6 @@
 # Canmore Incident Management
 
-[![Tests CI/CD](https://github.com/moyamelissa/Canmore_Incident_Management/actions/workflows/tests.yml/badge.svg)](https://github.com/moyamelissa/Canmore_Incident_Management/actions/workflows/tests.yml)
+[![Tests CI/CD](https://github.com/moyamelissa/WebApp-IncidentManagement/actions/workflows/tests.yml/badge.svg)](https://github.com/moyamelissa/WebApp-IncidentManagement/actions/workflows/tests.yml)
 
 ⚠️ **ATTENTION:** This is a **university project** and is intended for **development and educational purposes only**. This is **NOT** an official incident management system for the Town of Canmore and should **NOT** be used for real-world incident reporting.
 
@@ -13,7 +13,6 @@ Canmore Incident Management is a web-based incident reporting and tracking appli
 ## 🚀 Live Demo
 
 - YouTube Demo: https://www.youtube.com/watch?v=YKiiNFLKF_c
-- Deployed Web App: [https://canmore-incident-management-fxdcc6esbmc4g0aw.canadacentral-01.azurewebsites.net/](https://canmore-incident-management-fxdcc6esbmc4g0aw.canadacentral-01.azurewebsites.net/)
 
 ## ✨ Features
 
@@ -39,8 +38,8 @@ Canmore Incident Management is a web-based incident reporting and tracking appli
 
 2. **Clone the repository:**
    ```bash
-   git clone https://github.com/moyamelissa/Canmore_Incident_Management.git
-   cd Canmore_Incident_Management
+   git clone https://github.com/moyamelissa/WebApp-IncidentManagement.git
+   cd WebApp-IncidentManagement
    ```
 
 3. **Create a virtual environment (recommended):**
@@ -82,8 +81,8 @@ Canmore Incident Management is a web-based incident reporting and tracking appli
 
 3. **Clone the repository:**
    ```bash
-   git clone https://github.com/moyamelissa/Canmore_Incident_Management.git
-   cd Canmore_Incident_Management
+   git clone https://github.com/moyamelissa/WebApp-IncidentManagement.git
+   cd WebApp-IncidentManagement
    ```
 
 4. **Create a virtual environment (recommended):**
@@ -181,7 +180,6 @@ Canmore Incident Management est une application web de signalement et de suivi d
 ## 🚀 Démo en ligne
 
 - Démo YouTube : https://www.youtube.com/watch?v=YKiiNFLKF_c
-- Application déployée : [https://canmore-incident-management-fxdcc6esbmc4g0aw.canadacentral-01.azurewebsites.net/](https://canmore-incident-management-fxdcc6esbmc4g0aw.canadacentral-01.azurewebsites.net/)
 
 ## ✨ Fonctionnalités
 
@@ -207,8 +205,8 @@ Canmore Incident Management est une application web de signalement et de suivi d
 
 2. **Cloner le dépôt:**
    ```bash
-   git clone https://github.com/moyamelissa/Canmore_Incident_Management.git
-   cd Canmore_Incident_Management
+   git clone https://github.com/moyamelissa/WebApp-IncidentManagement.git
+   cd WebApp-IncidentManagement
    ```
 
 3. **Créer un environnement virtuel (recommandé):**
@@ -250,8 +248,8 @@ Canmore Incident Management est une application web de signalement et de suivi d
 
 3. **Cloner le dépôt:**
    ```bash
-   git clone https://github.com/moyamelissa/Canmore_Incident_Management.git
-   cd Canmore_Incident_Management
+   git clone https://github.com/moyamelissa/WebApp-IncidentManagement.git
+   cd WebApp-IncidentManagement
    ```
 
 4. **Créer un environnement virtuel (recommandé):**
