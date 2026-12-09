@@ -5,6 +5,8 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  # Lets the deploy workflow run these same tests before it deploys
+  workflow_call:
 
 jobs:
   tests:
